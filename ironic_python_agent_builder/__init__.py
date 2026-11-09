@@ -18,21 +18,15 @@ import sys
 
 
 LOCATIONS = [
-    os.path.abspath('.'),
-    # This accounts for pip installations on Ubuntu that go into /usr/local.
-    # This logic converts e.g. /usr/local/bin/ironic-python-agent-builder
-    # into /usr/local/share/ironic-python-agent-builder.
-    os.path.abspath(os.path.join(os.path.dirname(sys.argv[0]),
-                                 '..', 'share',
-                                 'ironic-python-agent-builder')),
-    # This accounts for system-wide installations to /usr
-    os.path.join(sys.prefix, 'share', 'ironic-python-agent-builder'),
+    # NOTE(tkajinam): The first "dib" path was kept for backword compatibility
+    os.path.join(os.path.abspath('.'), 'dib'),
+    os.path.join(os.path.abspath('.'), 'elements'),
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), 'elements'),
 ]
 
 
 def find_elements_path():
-    for basedir in LOCATIONS:
-        final = os.path.join(basedir, 'dib')
+    for final in LOCATIONS:
         if os.path.exists(os.path.join(final, 'ironic-python-agent-ramdisk')):
             return final
 

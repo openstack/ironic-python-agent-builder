@@ -50,23 +50,9 @@ variable (default is amd64):
 You can also use diskimage-builder_ directly. First you need to set the
 ``ELEMENTS_PATH`` variable to the correct location:
 
-* If installed with ``pip install --user``, use:
-
   .. code-block:: bash
 
-    export ELEMENTS_PATH=$HOME/.local/share/ironic-python-agent-builder/dib
-
-* On Fedora/CentOS/RHEL (installed via ``sudo pip install`` or from packages):
-
-  .. code-block:: bash
-
-    export ELEMENTS_PATH=/usr/share/ironic-python-agent-builder/dib
-
-* On Debian and its derivatives, if installed with ``sudo pip install``:
-
-  .. code-block:: bash
-
-    export ELEMENTS_PATH=/usr/local/share/ironic-python-agent-builder/dib
+    export ELEMENTS_PATH=<where-ironic-python-agent-builder-is-installed>/elements
 
 Now you can build an image adding the ``ironic-python-agent-ramdisk`` element,
 for example:

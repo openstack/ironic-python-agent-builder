@@ -131,6 +131,10 @@ kernel-debug-modules-extra:
     phase: post-install.d
     uninstall: true
     when: IPA_DISTRO_FAMILY = rh
+llvm-libs:
+    phase: post-install.d
+    uninstall: true
+    when: IPA_DISTRO_FAMILY = rh
 microcode_ctl:
     phase: post-install.d
     uninstall: true

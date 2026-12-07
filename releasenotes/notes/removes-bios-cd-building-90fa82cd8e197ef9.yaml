@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    The legacy ``iso-create-image`` script, which was undocumented,
+    has been removed, as it was only able to generate a classical BIOS
+    boot iso, which platforms generally no longer support outside of
+    test virtual machines still supporting BIOS mode. Moving forward
+    use the ``ironic-python-agent-builder`` tool or ``diskimage-builder``
+    tools by passing the ``iso`` element to the builder.

@@ -1,2 +1,4 @@
 podman:
   phase: install.d
+fuse-overlayfs:
+  phase: install.d

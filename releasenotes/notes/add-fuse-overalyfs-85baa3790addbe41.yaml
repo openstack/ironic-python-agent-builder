@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    Fixes podman invocations on Centos Stream 10 by adding a package
+    requirement of ``fuse-overlayfs`` by default when requested.
